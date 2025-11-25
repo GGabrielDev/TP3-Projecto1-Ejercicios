@@ -27,6 +27,15 @@ mvn javafx:run
 
 Este comando compilará el proyecto y lanzará la ventana principal de la aplicación.
 
+## Pruebas
+Para ejecutar las pruebas unitarias y verificar la lógica del sistema:
+
+```bash
+mvn test
+```
+
+Esto ejecutará los tests de JUnit para `ElectionManager`, `StatisticsService` y `SimulationService`.
+
 ## Configuración del Entorno
 El proyecto utiliza **Maven** para la gestión de dependencias y **JavaFX** para la interfaz gráfica.
 -   **JavaFX**: Configurado en el `pom.xml` mediante el plugin `javafx-maven-plugin`.

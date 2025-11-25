@@ -1,0 +1,67 @@
+package com.voting.model;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import java.io.File;
+import static org.junit.jupiter.api.Assertions.*;
+
+class ElectionManagerTest {
+    private ElectionManager electionManager;
+
+    @BeforeEach
+    void setUp() {
+        // Clean up data files before each test
+        new File("data/candidates.json").delete();
+        new File("data/voters.json").delete();
+        new File("data/votes.json").delete();
+
+        electionManager = new ElectionManager();
+    }
+
+    @Test
+    void testAddCandidate() {
+        Candidate c = new Candidate("C1", "Alice", "Party A", "path/to/photo");
+        electionManager.addCandidate(c);
+
+        assertEquals(1, electionManager.getCandidates().size());
+        assertEquals("Alice", electionManager.getCandidates().get(0).getName());
+    }
+
+    @Test
+    void testRegisterVoter() {
+        Voter v = new Voter("12345678", "Bob");
+        electionManager.registerVoter(v);
+
+        assertTrue(electionManager.getVoter("12345678").isPresent());
+    }
+
+    @Test
+    void testCastVote() {
+        Candidate c = new Candidate("C1", "Alice", "Party A", "path/to/photo");
+        electionManager.addCandidate(c);
+
+        Voter v = new Voter("12345678", "Bob");
+        electionManager.registerVoter(v);
+
+        boolean success = electionManager.castVote("12345678", "C1");
+
+        assertTrue(success);
+        assertEquals(1, electionManager.getCandidates().get(0).getVoteCount());
+        assertTrue(electionManager.getVoter("12345678").get().hasVoted());
+    }
+
+    @Test
+    void testDoubleVoteFails() {
+        Candidate c = new Candidate("C1", "Alice", "Party A", "path/to/photo");
+        electionManager.addCandidate(c);
+
+        Voter v = new Voter("12345678", "Bob");
+        electionManager.registerVoter(v);
+
+        electionManager.castVote("12345678", "C1");
+        boolean secondVote = electionManager.castVote("12345678", "C1");
+
+        assertFalse(secondVote);
+        assertEquals(1, electionManager.getCandidates().get(0).getVoteCount());
+    }
+}

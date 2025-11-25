@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import com.voting.service.AuditService;
+import com.voting.util.LocalDateTimeAdapter;
 
 import java.io.*;
 import java.lang.reflect.Type;
@@ -30,7 +31,10 @@ public class ElectionManager {
         this.candidates = new ArrayList<>();
         this.voters = new ArrayList<>();
         this.votes = new ArrayList<>();
-        this.gson = new GsonBuilder().setPrettyPrinting().create();
+        this.gson = new GsonBuilder()
+                .registerTypeAdapter(java.time.LocalDateTime.class, new LocalDateTimeAdapter())
+                .setPrettyPrinting()
+                .create();
         this.auditService = new AuditService();
         this.electionTitle = "Elección General 2025";
 
