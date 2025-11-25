@@ -4,12 +4,13 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
+import com.voting.service.AuditService;
+
 import java.io.*;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class ElectionManager {
     private List<Candidate> candidates;
@@ -23,12 +24,14 @@ public class ElectionManager {
     private static final String VOTES_FILE = DATA_DIR + "/votes.json";
 
     private final Gson gson;
+    private final AuditService auditService;
 
     public ElectionManager() {
         this.candidates = new ArrayList<>();
         this.voters = new ArrayList<>();
         this.votes = new ArrayList<>();
         this.gson = new GsonBuilder().setPrettyPrinting().create();
+        this.auditService = new AuditService();
         this.electionTitle = "Elección General 2025";
 
         createDataDir();
@@ -46,11 +49,13 @@ public class ElectionManager {
     public void addCandidate(Candidate candidate) {
         candidates.add(candidate);
         saveCandidates();
+        auditService.log("ADD_CANDIDATE", "Added candidate: " + candidate.getName());
     }
 
     public void removeCandidate(String candidateId) {
         candidates.removeIf(c -> c.getId().equals(candidateId));
         saveCandidates();
+        auditService.log("REMOVE_CANDIDATE", "Removed candidate ID: " + candidateId);
     }
 
     public List<Candidate> getCandidates() {
@@ -62,6 +67,7 @@ public class ElectionManager {
         if (getVoter(voter.getId()).isEmpty()) {
             voters.add(voter);
             saveVoters();
+            auditService.log("REGISTER_VOTER", "Registered voter: " + voter.getId());
         }
     }
 
@@ -94,8 +100,11 @@ public class ElectionManager {
             saveVotes();
             saveCandidates(); // Update vote counts
             saveVoters(); // Update hasVoted status
+
+            auditService.log("VOTE_CAST", "Voter " + voterId + " voted for candidate " + candidateId);
             return true;
         }
+        auditService.log("VOTE_FAILED", "Failed vote attempt by " + voterId);
         return false;
     }
 
