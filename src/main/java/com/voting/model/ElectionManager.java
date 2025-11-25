@@ -1,0 +1,164 @@
+package com.voting.model;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
+
+import java.io.*;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+public class ElectionManager {
+    private List<Candidate> candidates;
+    private List<Voter> voters;
+    private List<Vote> votes;
+    private String electionTitle;
+
+    private static final String DATA_DIR = "data";
+    private static final String CANDIDATES_FILE = DATA_DIR + "/candidates.json";
+    private static final String VOTERS_FILE = DATA_DIR + "/voters.json";
+    private static final String VOTES_FILE = DATA_DIR + "/votes.json";
+
+    private final Gson gson;
+
+    public ElectionManager() {
+        this.candidates = new ArrayList<>();
+        this.voters = new ArrayList<>();
+        this.votes = new ArrayList<>();
+        this.gson = new GsonBuilder().setPrettyPrinting().create();
+        this.electionTitle = "Elección General 2025";
+
+        createDataDir();
+        loadData();
+    }
+
+    private void createDataDir() {
+        File dir = new File(DATA_DIR);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+    }
+
+    // --- Candidate Management ---
+    public void addCandidate(Candidate candidate) {
+        candidates.add(candidate);
+        saveCandidates();
+    }
+
+    public void removeCandidate(String candidateId) {
+        candidates.removeIf(c -> c.getId().equals(candidateId));
+        saveCandidates();
+    }
+
+    public List<Candidate> getCandidates() {
+        return new ArrayList<>(candidates);
+    }
+
+    // --- Voter Management ---
+    public void registerVoter(Voter voter) {
+        if (getVoter(voter.getId()).isEmpty()) {
+            voters.add(voter);
+            saveVoters();
+        }
+    }
+
+    public Optional<Voter> getVoter(String id) {
+        return voters.stream().filter(v -> v.getId().equals(id)).findFirst();
+    }
+
+    public boolean authenticateVoter(String id, String password) {
+        Optional<Voter> voter = getVoter(id);
+        // In a real app, hash the password!
+        return voter.isPresent() && !voter.get().hasVoted() &&
+                (voter.get().getPassword() == null || voter.get().getPassword().equals(password));
+    }
+
+    // --- Voting Process ---
+    public boolean castVote(String voterId, String candidateId) {
+        Optional<Voter> voterOpt = getVoter(voterId);
+        Optional<Candidate> candidateOpt = candidates.stream().filter(c -> c.getId().equals(candidateId)).findFirst();
+
+        if (voterOpt.isPresent() && candidateOpt.isPresent() && !voterOpt.get().hasVoted()) {
+            Vote vote = new Vote(candidateId);
+            votes.add(vote);
+
+            Candidate candidate = candidateOpt.get();
+            candidate.incrementVote();
+
+            Voter voter = voterOpt.get();
+            voter.setHasVoted(true);
+
+            saveVotes();
+            saveCandidates(); // Update vote counts
+            saveVoters(); // Update hasVoted status
+            return true;
+        }
+        return false;
+    }
+
+    public List<Vote> getVotes() {
+        return new ArrayList<>(votes);
+    }
+
+    // --- Persistence ---
+    private void saveCandidates() {
+        saveToFile(candidates, CANDIDATES_FILE);
+    }
+
+    private void saveVoters() {
+        saveToFile(voters, VOTERS_FILE);
+    }
+
+    private void saveVotes() {
+        saveToFile(votes, VOTES_FILE);
+    }
+
+    private <T> void saveToFile(List<T> list, String filename) {
+        try (Writer writer = new FileWriter(filename)) {
+            gson.toJson(list, writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void loadData() {
+        candidates = loadFromFile(CANDIDATES_FILE, new TypeToken<List<Candidate>>() {
+        }.getType());
+        voters = loadFromFile(VOTERS_FILE, new TypeToken<List<Voter>>() {
+        }.getType());
+        votes = loadFromFile(VOTES_FILE, new TypeToken<List<Vote>>() {
+        }.getType());
+
+        // Re-sync vote counts from loaded candidates if needed, or trust the file
+        if (candidates == null)
+            candidates = new ArrayList<>();
+        if (voters == null)
+            voters = new ArrayList<>();
+        if (votes == null)
+            votes = new ArrayList<>();
+    }
+
+    private <T> List<T> loadFromFile(String filename, Type type) {
+        File file = new File(filename);
+        if (!file.exists())
+            return new ArrayList<>();
+
+        try (Reader reader = new FileReader(file)) {
+            return gson.fromJson(reader, type);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public String getElectionTitle() {
+        return electionTitle;
+    }
+
+    public void setElectionTitle(String electionTitle) {
+        this.electionTitle = electionTitle;
+    }
+}
