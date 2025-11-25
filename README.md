@@ -19,7 +19,16 @@ Este proyecto es un simulador de sistema de votación electrónica desarrollado 
 - Maven (opcional, para gestión de dependencias)
 
 ## Ejecución
-Si tiene Maven instalado:
+Para ejecutar la aplicación, utilice el siguiente comando de Maven:
+
 ```bash
-mvn clean compile exec:java -Dexec.mainClass="com.voting.view.MainFrame"
+mvn javafx:run
 ```
+
+Este comando compilará el proyecto y lanzará la ventana principal de la aplicación.
+
+## Configuración del Entorno
+El proyecto utiliza **Maven** para la gestión de dependencias y **JavaFX** para la interfaz gráfica.
+-   **JavaFX**: Configurado en el `pom.xml` mediante el plugin `javafx-maven-plugin`.
+-   **JFoenix**: Librería añadida para componentes Material Design.
+

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.voting.controller.MainController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Label text="Bienvenido al Sistema de Votación">
+        <font>
+            <Font size="24.0"/>
+        </font>
+    </Label>
+    
+    <Label text="Seleccione su rol para continuar:"/>
+
+    <JFXButton text="Soy Elector" buttonType="RAISED" style="-fx-background-color: #2196F3; -fx-text-fill: white;" prefWidth="200" onAction="#handleVoterLogin"/>
+    
+    <JFXButton text="Administrador" buttonType="FLAT" style="-fx-text-fill: #757575;" prefWidth="200" onAction="#handleAdminLogin"/>
+</VBox>
