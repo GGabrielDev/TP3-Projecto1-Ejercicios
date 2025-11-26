@@ -22,6 +22,7 @@
             <Button text="Cerrar Elección" onAction="#handleCloseElection" styleClass="button-primary" style="-fx-background-color: #F44336;"/>
             <Button text="Ver Resultados" onAction="#handleViewResults" styleClass="button-primary"/>
             <Button text="Historial" onAction="#handleViewHistory" styleClass="button-primary"/>
+            <Button text="Simular Votos" onAction="#handleSimulateVotes" styleClass="button-primary" style="-fx-background-color: #2196F3;"/>
         </HBox>
     </HBox>
 

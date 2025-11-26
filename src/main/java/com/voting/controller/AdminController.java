@@ -131,6 +131,32 @@ public class AdminController {
     }
 
     @FXML
+    private void handleSimulateVotes() {
+        TextInputDialog dialog = new TextInputDialog("100");
+        dialog.setTitle("Simulación de Votos");
+        dialog.setHeaderText("Generar votos aleatorios y cerrar elección.");
+        dialog.setContentText("Cantidad de votos:");
+
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(countStr -> {
+            try {
+                int count = Integer.parseInt(countStr);
+                com.voting.service.SimulationService simService = new com.voting.service.SimulationService(
+                        electionManager);
+                simService.simulateVotes(count);
+
+                refreshTable();
+                showAlert(Alert.AlertType.INFORMATION, "Simulación Completada",
+                        "Se generaron " + count + " votos y la elección se ha cerrado.");
+            } catch (NumberFormatException e) {
+                showAlert(Alert.AlertType.ERROR, "Error", "Por favor ingrese un número válido.");
+            } catch (Exception e) {
+                showAlert(Alert.AlertType.ERROR, "Error", "Error en simulación: " + e.getMessage());
+            }
+        });
+    }
+
+    @FXML
     private void handleBack() throws IOException {
         Main.setRoot("view/main_view");
     }
