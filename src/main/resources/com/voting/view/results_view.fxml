@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.voting.controller.ResultsController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Button text="← Volver" onAction="#handleBack" styleClass="button"/>
+        <Label text="Resultados de la Elección" styleClass="header-label"/>
+        <HBox HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT">
+             <Button text="Actualizar" onAction="#handleRefresh" styleClass="button"/>
+        </HBox>
+    </HBox>
+
+    <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+        <!-- Left: Chart -->
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="panel-box">
+            <Label text="Gráfico de Votos" styleClass="sub-header-label"/>
+            <PieChart fx:id="pieChart" legendVisible="false" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- Right: Table & Summary -->
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="panel-box">
+            <Label text="Detalle de Votos" styleClass="sub-header-label"/>
+            
+            <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="nameColumn" text="Candidato" prefWidth="150"/>
+                    <TableColumn fx:id="partyColumn" text="Partido" prefWidth="120"/>
+                    <TableColumn fx:id="votesColumn" text="Votos" prefWidth="80"/>
+                    <TableColumn fx:id="percentageColumn" text="\%" prefWidth="80"/>
+                </columns>
+            </TableView>
+            
+            <VBox spacing="5" style="-fx-padding: 10; -fx-background-color: #e3f2fd; -fx-background-radius: 4;">
+                <Label fx:id="totalVotesLabel" text="Total de Votos: 0" style="-fx-font-weight: bold;"/>
+                <Label fx:id="winnerLabel" text="Ganador Virtual: N/A" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1565C0;"/>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

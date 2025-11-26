@@ -76,6 +76,11 @@ public class AdminController {
     }
 
     @FXML
+    private void handleViewResults() throws IOException {
+        Main.setRoot("view/results_view");
+    }
+
+    @FXML
     private void handleBack() throws IOException {
         Main.setRoot("view/main_view");
     }
