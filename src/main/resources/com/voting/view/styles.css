@@ -97,7 +97,7 @@
     -fx-padding: 15;
     -fx-border-color: #e0e0e0;
     -fx-border-radius: 8;
-    -fx-transition: -fx-effect 0.2s;
+
 }
 
 .candidate-card:hover {
