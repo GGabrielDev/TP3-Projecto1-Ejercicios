@@ -3,8 +3,7 @@ package com.voting.controller;
 import com.voting.Main;
 import com.voting.model.Candidate;
 import com.voting.model.CandidateResult;
-import com.voting.model.ElectionManager;
-import com.voting.model.Vote;
+
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import javafx.collections.FXCollections;
@@ -19,12 +18,10 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Type;
-import java.nio.file.Files;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * Controlador para visualizar el historial de elecciones pasadas.
