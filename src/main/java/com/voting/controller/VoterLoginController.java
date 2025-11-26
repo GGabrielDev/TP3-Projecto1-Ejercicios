@@ -10,6 +10,10 @@ import javafx.scene.control.TextField;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * Controlador para el inicio de sesión de votantes.
+ * Valida la identidad del votante antes de permitirle acceder a la boleta.
+ */
 public class VoterLoginController {
 
     @FXML
@@ -27,6 +31,10 @@ public class VoterLoginController {
         errorLabel.setVisible(false);
     }
 
+    /**
+     * Maneja el intento de login del votante.
+     * Verifica si el votante ya votó o si es un nuevo registro.
+     */
     @FXML
     private void handleLogin() throws IOException {
         String id = voterIdField.getText();

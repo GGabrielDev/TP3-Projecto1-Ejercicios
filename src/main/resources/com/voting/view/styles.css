@@ -97,6 +97,12 @@
     -fx-padding: 15;
     -fx-border-color: #e0e0e0;
     -fx-border-radius: 8;
+    -fx-transition: -fx-effect 0.2s;
+}
+
+.candidate-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(33, 150, 243, 0.4), 15, 0, 0, 0);
+    -fx-border-color: #2196F3;
 }
 
 .candidate-name {

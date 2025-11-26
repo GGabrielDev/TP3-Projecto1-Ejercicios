@@ -3,9 +3,13 @@ package com.voting.controller;
 import javafx.fxml.FXML;
 import java.io.IOException;
 import com.voting.model.ElectionManager;
-import com.voting.model.ElectionStatus;
 import com.voting.Main;
 
+/**
+ * Controlador de la vista principal (Home).
+ * Gestiona la navegación hacia el login de votantes o el panel de
+ * administración.
+ */
 public class MainController {
 
     @FXML

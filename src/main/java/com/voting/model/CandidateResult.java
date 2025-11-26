@@ -1,5 +1,8 @@
 package com.voting.model;
 
+/**
+ * Clase auxiliar para transportar datos de resultados de candidatos a la vista.
+ */
 public class CandidateResult {
     private String name;
     private String party;

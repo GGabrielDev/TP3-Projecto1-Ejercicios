@@ -36,10 +36,8 @@ class SimulationServiceTest {
     void testSimulateVotes() {
         // 1. Setup Election
         electionManager.startNewElection("Sim Election");
-        Candidate c1 = new Candidate("C1", "Candidate 1", "Party A", "photo");
-        Candidate c2 = new Candidate("C2", "Candidate 2", "Party B", "photo");
-        electionManager.addCandidate(c1);
-        electionManager.addCandidate(c2);
+        electionManager.addCandidate(new Candidate("c1", "C1", "P1"));
+        electionManager.addCandidate(new Candidate("c2", "C2", "P2"));
 
         // 2. Run Simulation
         int votesToSimulate = 50;

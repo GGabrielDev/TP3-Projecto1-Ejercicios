@@ -49,7 +49,7 @@ class ElectionCycleTest {
     @Test
     void testVotingBlockedWhenClosed() {
         electionManager.startNewElection("Election 2025");
-        Candidate c1 = new Candidate("C1", "Candidate 1", "Party A", "path/to/photo");
+        Candidate c1 = new Candidate("C1", "Candidate 1", "Party A");
         electionManager.addCandidate(c1);
         Voter v1 = new Voter("V1", "Voter 1");
         electionManager.registerVoter(v1);
@@ -64,7 +64,7 @@ class ElectionCycleTest {
     void testArchiving() {
         // 1. Start Election 1
         electionManager.startNewElection("Election 1");
-        Candidate c1 = new Candidate("C1", "Candidate 1", "Party A", "path/to/photo");
+        Candidate c1 = new Candidate("C1", "Candidate 1", "Party A");
         electionManager.addCandidate(c1);
         Voter v1 = new Voter("V1", "Voter 1");
         electionManager.registerVoter(v1);

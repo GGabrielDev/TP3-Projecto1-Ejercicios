@@ -42,8 +42,8 @@ class StatisticsServiceTest {
 
     @Test
     void testPercentageCalculation() {
-        Candidate c1 = new Candidate("C1", "Alice", "A", "");
-        Candidate c2 = new Candidate("C2", "Bob", "B", "");
+        Candidate c1 = new Candidate("C1", "Alice", "A");
+        Candidate c2 = new Candidate("C2", "Bob", "B");
 
         electionManager.addCandidate(c1);
         electionManager.addCandidate(c2);
@@ -62,8 +62,8 @@ class StatisticsServiceTest {
 
     @Test
     void testWinner() {
-        Candidate c1 = new Candidate("C1", "Alice", "A", "");
-        Candidate c2 = new Candidate("C2", "Bob", "B", "");
+        Candidate c1 = new Candidate("C1", "Alice", "A");
+        Candidate c2 = new Candidate("C2", "Bob", "B");
 
         electionManager.addCandidate(c1);
         electionManager.addCandidate(c2);

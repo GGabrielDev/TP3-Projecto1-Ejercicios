@@ -6,10 +6,20 @@ import java.io.PrintWriter;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Servicio de auditoría para registrar eventos importantes del sistema.
+ * Escribe logs tanto en la consola como en un archivo de texto.
+ */
 public class AuditService {
     private static final String LOG_FILE = "data/audit.log";
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
+    /**
+     * Registra una acción en el log de auditoría.
+     *
+     * @param action  Tipo de acción (ej. VOTE_CAST, ELECTION_START).
+     * @param details Detalles adicionales del evento.
+     */
     public void log(String action, String details) {
         String timestamp = LocalDateTime.now().format(FORMATTER);
         String logEntry = String.format("[%s] [%s] %s", timestamp, action, details);

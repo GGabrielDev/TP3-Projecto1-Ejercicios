@@ -9,6 +9,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Servicio encargado de calcular estadísticas y generar reportes de la
+ * elección.
+ */
 public class StatisticsService {
     private final ElectionManager electionManager;
 
@@ -16,6 +20,11 @@ public class StatisticsService {
         this.electionManager = electionManager;
     }
 
+    /**
+     * Calcula el porcentaje de votos obtenidos por cada candidato.
+     *
+     * @return Un mapa con el ID del candidato y su porcentaje de votos.
+     */
     public Map<String, Double> getPercentagePerCandidate() {
         List<Candidate> candidates = electionManager.getCandidates();
         int totalVotes = candidates.stream().mapToInt(Candidate::getVoteCount).sum();
@@ -33,6 +42,11 @@ public class StatisticsService {
         return percentages;
     }
 
+    /**
+     * Determina el ganador de la elección basado en la mayoría simple.
+     *
+     * @return El candidato con más votos, o null si no hay candidatos.
+     */
     public Candidate getWinner() {
         return electionManager.getCandidates().stream()
                 .max(Comparator.comparingInt(Candidate::getVoteCount))
@@ -43,6 +57,11 @@ public class StatisticsService {
         return electionManager.getCandidates().stream().mapToInt(Candidate::getVoteCount).sum();
     }
 
+    /**
+     * Genera un reporte de texto con los resultados finales.
+     *
+     * @return String con el reporte formateado.
+     */
     public String generateReport() {
         StringBuilder report = new StringBuilder();
         report.append("=== REPORTE DE ELECCIÓN ===\n");

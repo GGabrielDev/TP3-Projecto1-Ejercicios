@@ -26,6 +26,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+/**
+ * Controlador para visualizar el historial de elecciones pasadas.
+ * Permite navegar por elecciones archivadas y ver sus resultados.
+ */
 public class HistoryController {
 
     @FXML
@@ -40,6 +44,8 @@ public class HistoryController {
     private TableColumn<CandidateResult, Integer> votesColumn;
     @FXML
     private TableColumn<CandidateResult, Double> percentageColumn;
+    @FXML
+    private javafx.scene.chart.PieChart pieChart;
 
     private final String historyDirPath = "data/history";
     private final Gson gson = new Gson();
@@ -62,7 +68,7 @@ public class HistoryController {
         votesColumn.setCellValueFactory(new PropertyValueFactory<>("votes"));
         percentageColumn.setCellValueFactory(new PropertyValueFactory<>("percentage"));
 
-        resultsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        resultsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
     }
 
     private void loadHistoryList() {
@@ -76,6 +82,11 @@ public class HistoryController {
         }
     }
 
+    /**
+     * Carga los detalles de una elección archivada específica.
+     *
+     * @param folderName Nombre de la carpeta del archivo.
+     */
     private void loadElectionDetails(String folderName) {
         String path = historyDirPath + "/" + folderName;
         try {
@@ -94,12 +105,20 @@ public class HistoryController {
             int totalVotes = candidates.stream().mapToInt(Candidate::getVoteCount).sum();
 
             ObservableList<CandidateResult> data = FXCollections.observableArrayList();
+            ObservableList<javafx.scene.chart.PieChart.Data> chartData = FXCollections.observableArrayList();
+
             for (Candidate c : candidates) {
                 double pct = totalVotes > 0 ? (double) c.getVoteCount() / totalVotes * 100 : 0;
                 data.add(new CandidateResult(c.getName(), c.getParty(), c.getVoteCount(), pct));
+
+                if (c.getVoteCount() > 0) {
+                    chartData.add(new javafx.scene.chart.PieChart.Data(c.getName() + " (" + c.getVoteCount() + ")",
+                            c.getVoteCount()));
+                }
             }
 
             resultsTable.setItems(data);
+            pieChart.setData(chartData);
 
         } catch (IOException e) {
             e.printStackTrace();

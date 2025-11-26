@@ -7,6 +7,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -16,6 +17,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * Controlador del Panel de Administración.
+ * Permite gestionar candidatos, iniciar/cerrar elecciones y ver resultados.
+ */
 public class AdminController {
 
     @FXML
@@ -31,8 +36,9 @@ public class AdminController {
     private TextField nameField;
     @FXML
     private TextField partyField;
+
     @FXML
-    private TextField photoField;
+    private Label statusLabel;
 
     private ElectionManager electionManager;
 
@@ -49,23 +55,42 @@ public class AdminController {
 
     private void refreshTable() {
         candidateTable.setItems(FXCollections.observableArrayList(electionManager.getCandidates()));
+        updateStatusLabel();
     }
 
+    private void updateStatusLabel() {
+        if (statusLabel != null) {
+            statusLabel.setText("Estado: " + electionManager.getStatus());
+            switch (electionManager.getStatus()) {
+                case ACTIVE:
+                    statusLabel.setStyle("-fx-text-fill: green; -fx-font-weight: bold; -fx-font-size: 14px;");
+                    break;
+                case CLOSED:
+                    statusLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold; -fx-font-size: 14px;");
+                    break;
+                default:
+                    statusLabel.setStyle("-fx-text-fill: grey; -fx-font-weight: bold; -fx-font-size: 14px;");
+            }
+        }
+    }
+
+    /**
+     * Maneja el evento de agregar un nuevo candidato.
+     * Valida los campos y actualiza la tabla.
+     */
     @FXML
     private void handleAddCandidate() {
         String name = nameField.getText();
         String party = partyField.getText();
-        String photo = photoField.getText();
 
         if (name != null && !name.trim().isEmpty() && party != null && !party.trim().isEmpty()) {
             // ID is generated or name-based for simplicity
             String id = name.toUpperCase().replaceAll("\\s+", "_") + "_" + System.currentTimeMillis();
-            Candidate newCandidate = new Candidate(id, name, party, photo);
+            Candidate newCandidate = new Candidate(id, name, party);
             electionManager.addCandidate(newCandidate);
 
             nameField.clear();
             partyField.clear();
-            photoField.clear();
             refreshTable();
         }
     }
@@ -79,6 +104,9 @@ public class AdminController {
         }
     }
 
+    /**
+     * Inicia un nuevo proceso electoral, archivando el anterior.
+     */
     @FXML
     private void handleStartElection() {
         TextInputDialog dialog = new TextInputDialog("Elección " + java.time.Year.now());
@@ -116,6 +144,7 @@ public class AdminController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             electionManager.closeElection();
+            refreshTable();
             showAlert(Alert.AlertType.INFORMATION, "Éxito", "La elección ha sido cerrada.");
         }
     }
@@ -130,6 +159,9 @@ public class AdminController {
         Main.setRoot("view/history_view");
     }
 
+    /**
+     * Ejecuta una simulación masiva de votos para pruebas.
+     */
     @FXML
     private void handleSimulateVotes() {
         TextInputDialog dialog = new TextInputDialog("100");

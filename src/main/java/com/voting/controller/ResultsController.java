@@ -18,6 +18,10 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Controlador para la vista de resultados en tiempo real.
+ * Muestra tablas y gráficos con el estado actual de la votación.
+ */
 public class ResultsController {
 
     @FXML
@@ -55,9 +59,12 @@ public class ResultsController {
         votesColumn.setCellValueFactory(new PropertyValueFactory<>("votes"));
         percentageColumn.setCellValueFactory(new PropertyValueFactory<>("percentage"));
 
-        resultsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        resultsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
     }
 
+    /**
+     * Carga los datos de la elección y actualiza la tabla y el gráfico.
+     */
     private void loadData() {
         List<Candidate> candidates = electionManager.getCandidates();
         Map<String, Double> percentages = statisticsService.getPercentagePerCandidate();

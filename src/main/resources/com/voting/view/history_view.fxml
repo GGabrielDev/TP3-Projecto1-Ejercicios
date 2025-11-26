@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
@@ -44,6 +45,8 @@
                         <TableColumn fx:id="percentageColumn" text="\%"/>
                     </columns>
                 </TableView>
+                <Label text="Gráfico de Distribución" style="-fx-font-weight: bold;"/>
+                <PieChart fx:id="pieChart" VBox.vgrow="ALWAYS" legendSide="RIGHT"/>
             </VBox>
         </items>
     </SplitPane>

@@ -8,16 +8,19 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
 
 <VBox spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.voting.controller.AdminController">
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
 
-    <HBox alignment="CENTER_LEFT" spacing="10.0">
+    <HBox alignment="CENTER_LEFT" spacing="20.0">
         <Button text="← Volver" onAction="#handleBack" styleClass="button"/>
         <Label text="Panel de Administración" styleClass="header-label"/>
-        <HBox HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT" spacing="10.0">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" text="Estado: DESCONOCIDO" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
             <Button text="Iniciar Elección" onAction="#handleStartElection" styleClass="button-primary" style="-fx-background-color: #4CAF50;"/>
             <Button text="Cerrar Elección" onAction="#handleCloseElection" styleClass="button-primary" style="-fx-background-color: #F44336;"/>
             <Button text="Ver Resultados" onAction="#handleViewResults" styleClass="button-primary"/>
@@ -41,10 +44,7 @@
                 <TextField fx:id="partyField" promptText="Ej. Partido A"/>
             </VBox>
             
-            <VBox spacing="5">
-                <Label text="URL Foto (Opcional)" styleClass="text-muted"/>
-                <TextField fx:id="photoField" promptText="http://..."/>
-            </VBox>
+
             
             <Button text="Agregar Candidato" onAction="#handleAddCandidate" 
                        styleClass="button-success" maxWidth="Infinity"/>

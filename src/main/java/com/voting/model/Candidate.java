@@ -2,18 +2,27 @@ package com.voting.model;
 
 import java.util.Objects;
 
+/**
+ * Representa un candidato en el sistema de votación.
+ * Almacena información básica como nombre, partido y conteo de votos.
+ */
 public class Candidate {
     private String id;
     private String name;
     private String party;
-    private String photoPath;
     private int voteCount;
 
-    public Candidate(String id, String name, String party, String photoPath) {
+    /**
+     * Constructor para crear un nuevo candidato.
+     *
+     * @param id    Identificador único del candidato.
+     * @param name  Nombre completo del candidato.
+     * @param party Partido político al que pertenece.
+     */
+    public Candidate(String id, String name, String party) {
         this.id = id;
         this.name = name;
         this.party = party;
-        this.photoPath = photoPath;
         this.voteCount = 0;
     }
 
@@ -42,18 +51,13 @@ public class Candidate {
         this.party = party;
     }
 
-    public String getPhotoPath() {
-        return photoPath;
-    }
-
-    public void setPhotoPath(String photoPath) {
-        this.photoPath = photoPath;
-    }
-
     public int getVoteCount() {
         return voteCount;
     }
 
+    /**
+     * Incrementa el conteo de votos del candidato en uno.
+     */
     public void incrementVote() {
         this.voteCount++;
     }

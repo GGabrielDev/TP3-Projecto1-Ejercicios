@@ -13,6 +13,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Clase Singleton que gestiona todo el ciclo de vida de la elección.
+ * Controla candidatos, votantes, votos y el estado de la elección.
+ * Maneja la persistencia de datos y el archivado de elecciones pasadas.
+ */
 public class ElectionManager {
     private List<Candidate> candidates;
     private List<Voter> voters;
@@ -31,6 +36,11 @@ public class ElectionManager {
 
     private static ElectionManager instance;
 
+    /**
+     * Obtiene la instancia única del ElectionManager.
+     *
+     * @return La instancia singleton.
+     */
     public static ElectionManager getInstance() {
         if (instance == null) {
             instance = new ElectionManager("data");
@@ -41,6 +51,8 @@ public class ElectionManager {
     public ElectionManager() {
         this("data");
     }
+
+    private boolean autoSave = true;
 
     public ElectionManager(String dataDir) {
         this.dataDir = dataDir;
@@ -64,6 +76,15 @@ public class ElectionManager {
         loadData();
     }
 
+    public void setAutoSave(boolean autoSave) {
+        this.autoSave = autoSave;
+        if (autoSave) {
+            saveCandidates();
+            saveVotes();
+            saveVoters();
+        }
+    }
+
     private void createDataDir() {
         File dir = new File(this.dataDir);
         if (!dir.exists()) {
@@ -79,6 +100,13 @@ public class ElectionManager {
         return status;
     }
 
+    /**
+     * Inicia un nuevo ciclo electoral.
+     * Archiva la elección actual si existe y reinicia los datos.
+     *
+     * @param title Título de la nueva elección.
+     * @throws IllegalStateException Si ya hay una elección activa.
+     */
     public void startNewElection(String title) {
         if (status == ElectionStatus.ACTIVE) {
             throw new IllegalStateException("Cannot start a new election while one is active.");
@@ -107,6 +135,9 @@ public class ElectionManager {
         auditService.log("ELECTION_START", "Started new election: " + title);
     }
 
+    /**
+     * Cierra la elección actual, impidiendo nuevos votos.
+     */
     public void closeElection() {
         if (status != ElectionStatus.ACTIVE) {
             return;
@@ -165,6 +196,14 @@ public class ElectionManager {
     // authenticateVoter removed as password authentication is no longer required
 
     // --- Voting Process ---
+    /**
+     * Registra un voto de un votante para un candidato.
+     *
+     * @param voterId     ID del votante.
+     * @param candidateId ID del candidato seleccionado.
+     * @return true si el voto fue exitoso, false si falló (elección cerrada, ya
+     *         votó, etc.).
+     */
     public boolean castVote(String voterId, String candidateId) {
         Optional<Voter> voterOpt = getVoter(voterId);
         Optional<Candidate> candidateOpt = candidates.stream().filter(c -> c.getId().equals(candidateId)).findFirst();
@@ -201,15 +240,18 @@ public class ElectionManager {
 
     // --- Persistence ---
     private void saveCandidates() {
-        saveToFile(candidates, candidatesFile);
+        if (autoSave)
+            saveToFile(candidates, candidatesFile);
     }
 
     private void saveVoters() {
-        saveToFile(voters, votersFile);
+        if (autoSave)
+            saveToFile(voters, votersFile);
     }
 
     private void saveVotes() {
-        saveToFile(votes, votesFile);
+        if (autoSave)
+            saveToFile(votes, votesFile);
     }
 
     private <T> void saveToFile(List<T> list, String filename) {

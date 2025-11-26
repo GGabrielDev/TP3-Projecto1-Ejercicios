@@ -2,11 +2,21 @@ package com.voting.model;
 
 import java.util.Objects;
 
+/**
+ * Representa un votante registrado en el sistema.
+ * Mantiene el estado de si ya ha emitido su voto.
+ */
 public class Voter {
     private String id; // DNI
     private String name;
     private boolean hasVoted;
 
+    /**
+     * Constructor para crear un nuevo votante.
+     *
+     * @param id   Identificador único (DNI o similar).
+     * @param name Nombre completo del votante.
+     */
     public Voter(String id, String name) {
         this.id = id;
         this.name = name;
@@ -29,6 +39,11 @@ public class Voter {
         this.name = name;
     }
 
+    /**
+     * Verifica si el votante ya ha participado en la elección actual.
+     *
+     * @return true si ya votó, false en caso contrario.
+     */
     public boolean hasVoted() {
         return hasVoted;
     }

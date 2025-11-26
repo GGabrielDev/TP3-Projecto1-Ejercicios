@@ -17,6 +17,7 @@ class ElectionManagerTest {
         deleteDirectory(new File(TEST_DATA_DIR));
 
         electionManager = new ElectionManager(TEST_DATA_DIR);
+        electionManager.startNewElection("Test Election");
     }
 
     @AfterEach
@@ -38,7 +39,7 @@ class ElectionManagerTest {
 
     @Test
     void testAddCandidate() {
-        Candidate c = new Candidate("C1", "Alice", "Party A", "path/to/photo");
+        Candidate c = new Candidate("C1", "Alice", "Party A");
         electionManager.addCandidate(c);
 
         assertEquals(1, electionManager.getCandidates().size());
@@ -55,7 +56,7 @@ class ElectionManagerTest {
 
     @Test
     void testCastVote() {
-        Candidate c = new Candidate("C1", "Alice", "Party A", "path/to/photo");
+        Candidate c = new Candidate("C1", "Alice", "Party A");
         electionManager.addCandidate(c);
 
         Voter v = new Voter("12345678", "Bob");
@@ -70,7 +71,7 @@ class ElectionManagerTest {
 
     @Test
     void testDoubleVoteFails() {
-        Candidate c = new Candidate("C1", "Alice", "Party A", "path/to/photo");
+        Candidate c = new Candidate("C1", "Alice", "Party A");
         electionManager.addCandidate(c);
 
         Voter v = new Voter("12345678", "Bob");
