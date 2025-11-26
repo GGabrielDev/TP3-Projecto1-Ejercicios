@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.voting.controller.VotingController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label text="Boleta Electrónica" styleClass="header-label"/>
+        <Label fx:id="welcomeLabel" text="Bienvenido" styleClass="sub-header-label"/>
+        <Label text="Seleccione un candidato para emitir su voto." styleClass="text-muted"/>
+    </VBox>
+
+    <ScrollPane fx:id="scrollPane" VBox.vgrow="ALWAYS" fitToWidth="true" style="-fx-background-color: transparent;">
+        <FlowPane fx:id="candidatesContainer" hgap="20" vgap="20" alignment="TOP_CENTER" 
+                  style="-fx-padding: 20; -fx-background-color: transparent;"/>
+    </ScrollPane>
+
+</VBox>

@@ -7,8 +7,7 @@ public class MainController {
 
     @FXML
     private void handleVoterLogin() throws IOException {
-        System.out.println("Voter login clicked");
-        // TODO: Navigate to Voter Login
+        com.voting.Main.setRoot("view/voter_login");
     }
 
     @FXML

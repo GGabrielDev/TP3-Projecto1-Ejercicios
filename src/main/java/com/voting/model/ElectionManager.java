@@ -97,12 +97,7 @@ public class ElectionManager {
         return voters.stream().filter(v -> v.getId().equals(id)).findFirst();
     }
 
-    public boolean authenticateVoter(String id, String password) {
-        Optional<Voter> voter = getVoter(id);
-        // In a real app, hash the password!
-        return voter.isPresent() && !voter.get().hasVoted() &&
-                (voter.get().getPassword() == null || voter.get().getPassword().equals(password));
-    }
+    // authenticateVoter removed as password authentication is no longer required
 
     // --- Voting Process ---
     public boolean castVote(String voterId, String candidateId) {

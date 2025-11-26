@@ -6,7 +6,6 @@ public class Voter {
     private String id; // DNI
     private String name;
     private boolean hasVoted;
-    private String password; // For simple authentication if needed
 
     public Voter(String id, String name) {
         this.id = id;
@@ -36,14 +35,6 @@ public class Voter {
 
     public void setHasVoted(boolean hasVoted) {
         this.hasVoted = hasVoted;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
     }
 
     @Override
