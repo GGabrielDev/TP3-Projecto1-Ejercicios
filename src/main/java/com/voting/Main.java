@@ -14,7 +14,8 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("view/main_view"), 800, 600);
+        scene = new Scene(loadFXML("view/main_view"), 900, 600);
+        scene.getStylesheets().add(getClass().getResource("view/styles.css").toExternalForm());
         stage.setScene(scene);
         stage.setTitle("Sistema de Votación Electrónica");
         stage.show();

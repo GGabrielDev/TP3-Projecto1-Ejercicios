@@ -27,6 +27,15 @@ public class ElectionManager {
     private final Gson gson;
     private final AuditService auditService;
 
+    private static ElectionManager instance;
+
+    public static ElectionManager getInstance() {
+        if (instance == null) {
+            instance = new ElectionManager();
+        }
+        return instance;
+    }
+
     public ElectionManager() {
         this.candidates = new ArrayList<>();
         this.voters = new ArrayList<>();
