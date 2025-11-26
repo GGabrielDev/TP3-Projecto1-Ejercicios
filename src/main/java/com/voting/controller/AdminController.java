@@ -5,12 +5,16 @@ import com.voting.model.Candidate;
 import com.voting.model.ElectionManager;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class AdminController {
 
@@ -76,8 +80,54 @@ public class AdminController {
     }
 
     @FXML
+    private void handleStartElection() {
+        TextInputDialog dialog = new TextInputDialog("Elección " + java.time.Year.now());
+        dialog.setTitle("Iniciar Nueva Elección");
+        dialog.setHeaderText("Esto archivará los resultados actuales y reiniciará el sistema.");
+        dialog.setContentText("Título de la nueva elección:");
+
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(title -> {
+            try {
+                electionManager.startNewElection(title);
+                refreshTable(); // Refresh list (should be empty)
+                showAlert(Alert.AlertType.INFORMATION, "Éxito", "Nueva elección iniciada: " + title);
+            } catch (Exception e) {
+                showAlert(Alert.AlertType.ERROR, "Error", "No se pudo iniciar la elección: " + e.getMessage());
+            }
+        });
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    @FXML
+    private void handleCloseElection() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Cerrar Elección");
+        alert.setHeaderText("¿Está seguro de cerrar la elección actual?");
+        alert.setContentText("Los votantes ya no podrán emitir votos.");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            electionManager.closeElection();
+            showAlert(Alert.AlertType.INFORMATION, "Éxito", "La elección ha sido cerrada.");
+        }
+    }
+
+    @FXML
     private void handleViewResults() throws IOException {
         Main.setRoot("view/results_view");
+    }
+
+    @FXML
+    private void handleViewHistory() throws IOException {
+        Main.setRoot("view/history_view");
     }
 
     @FXML

@@ -2,12 +2,25 @@ package com.voting.controller;
 
 import javafx.fxml.FXML;
 import java.io.IOException;
+import com.voting.model.ElectionManager;
+import com.voting.model.ElectionStatus;
+import com.voting.Main;
 
 public class MainController {
 
     @FXML
     private void handleVoterLogin() throws IOException {
-        com.voting.Main.setRoot("view/voter_login");
+        if (ElectionManager.getInstance().getStatus() != com.voting.model.ElectionStatus.ACTIVE) {
+            javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
+                    javafx.scene.control.Alert.AlertType.WARNING);
+            alert.setTitle("Elección No Activa");
+            alert.setHeaderText(null);
+            alert.setContentText(
+                    "No hay una elección activa en este momento. Por favor, espere a que el administrador inicie una.");
+            alert.showAndWait();
+            return;
+        }
+        Main.setRoot("view/voter_login");
     }
 
     @FXML

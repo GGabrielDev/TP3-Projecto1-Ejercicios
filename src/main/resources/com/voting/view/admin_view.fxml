@@ -17,8 +17,11 @@
     <HBox alignment="CENTER_LEFT" spacing="10.0">
         <Button text="← Volver" onAction="#handleBack" styleClass="button"/>
         <Label text="Panel de Administración" styleClass="header-label"/>
-        <HBox HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT">
+        <HBox HBox.hgrow="ALWAYS" alignment="CENTER_RIGHT" spacing="10.0">
+            <Button text="Iniciar Elección" onAction="#handleStartElection" styleClass="button-primary" style="-fx-background-color: #4CAF50;"/>
+            <Button text="Cerrar Elección" onAction="#handleCloseElection" styleClass="button-primary" style="-fx-background-color: #F44336;"/>
             <Button text="Ver Resultados" onAction="#handleViewResults" styleClass="button-primary"/>
+            <Button text="Historial" onAction="#handleViewHistory" styleClass="button-primary"/>
         </HBox>
     </HBox>
 

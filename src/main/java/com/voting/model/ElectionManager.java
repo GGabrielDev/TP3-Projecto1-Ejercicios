@@ -19,7 +19,9 @@ public class ElectionManager {
     private List<Vote> votes;
     private String electionTitle;
 
+    private ElectionStatus status;
     private final String dataDir;
+    private final String historyDir;
     private final String candidatesFile;
     private final String votersFile;
     private final String votesFile;
@@ -42,6 +44,7 @@ public class ElectionManager {
 
     public ElectionManager(String dataDir) {
         this.dataDir = dataDir;
+        this.historyDir = dataDir + "/history";
         this.candidatesFile = dataDir + "/candidates.json";
         this.votersFile = dataDir + "/voters.json";
         this.votesFile = dataDir + "/votes.json";
@@ -54,7 +57,8 @@ public class ElectionManager {
                 .setPrettyPrinting()
                 .create();
         this.auditService = new AuditService();
-        this.electionTitle = "Elección General 2025";
+        this.electionTitle = "Elección General";
+        this.status = ElectionStatus.NOT_STARTED; // Default
 
         createDataDir();
         loadData();
@@ -65,6 +69,67 @@ public class ElectionManager {
         if (!dir.exists()) {
             dir.mkdirs();
         }
+        File history = new File(this.historyDir);
+        if (!history.exists()) {
+            history.mkdirs();
+        }
+    }
+
+    public ElectionStatus getStatus() {
+        return status;
+    }
+
+    public void startNewElection(String title) {
+        if (status == ElectionStatus.ACTIVE) {
+            throw new IllegalStateException("Cannot start a new election while one is active.");
+        }
+
+        // Archive if there was previous data (and it wasn't just empty/fresh)
+        if (!votes.isEmpty() || (status == ElectionStatus.CLOSED)) {
+            archiveCurrentElection();
+        }
+
+        this.electionTitle = title;
+        this.candidates.clear();
+        this.votes.clear();
+
+        // Reset voters status
+        for (Voter v : voters) {
+            v.setHasVoted(false);
+        }
+
+        this.status = ElectionStatus.ACTIVE;
+
+        saveCandidates();
+        saveVotes();
+        saveVoters();
+
+        auditService.log("ELECTION_START", "Started new election: " + title);
+    }
+
+    public void closeElection() {
+        if (status != ElectionStatus.ACTIVE) {
+            return;
+        }
+        this.status = ElectionStatus.CLOSED;
+        auditService.log("ELECTION_CLOSE", "Closed election: " + electionTitle);
+    }
+
+    private void archiveCurrentElection() {
+        String timestamp = java.time.LocalDateTime.now()
+                .format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
+        String archivePath = historyDir + "/" + timestamp + "_" + electionTitle.replaceAll("\\s+", "_");
+        File archiveFolder = new File(archivePath);
+        if (!archiveFolder.mkdirs()) {
+            System.err.println("Failed to create archive directory: " + archivePath);
+            return;
+        }
+
+        saveToFile(candidates, archivePath + "/candidates.json");
+        saveToFile(votes, archivePath + "/votes.json");
+        saveToFile(voters, archivePath + "/voters.json"); // Snapshot of voters at that time
+
+        auditService.log("ELECTION_ARCHIVE", "Archived election to: " + archivePath);
     }
 
     // --- Candidate Management ---
@@ -103,6 +168,11 @@ public class ElectionManager {
     public boolean castVote(String voterId, String candidateId) {
         Optional<Voter> voterOpt = getVoter(voterId);
         Optional<Candidate> candidateOpt = candidates.stream().filter(c -> c.getId().equals(candidateId)).findFirst();
+
+        if (status != ElectionStatus.ACTIVE) {
+            auditService.log("VOTE_FAILED", "Attempt to vote while election is not ACTIVE. Status: " + status);
+            return false;
+        }
 
         if (voterOpt.isPresent() && candidateOpt.isPresent() && !voterOpt.get().hasVoted()) {
             Vote vote = new Vote(candidateId);
