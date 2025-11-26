@@ -35,6 +35,7 @@ public class SimulationService {
         }
 
         electionManager.setAutoSave(false); // Disable auto-save for performance
+        electionManager.setAuditEnabled(false); // Disable audit logging for performance
         try {
             for (int i = 0; i < numberOfVotes; i++) {
                 // Generate a fake voter
@@ -50,6 +51,7 @@ public class SimulationService {
             }
         } finally {
             electionManager.setAutoSave(true); // Re-enable auto-save (triggers save)
+            electionManager.setAuditEnabled(true);
         }
 
         // Auto-close election as requested

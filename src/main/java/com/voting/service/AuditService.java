@@ -20,7 +20,21 @@ public class AuditService {
      * @param action  Tipo de acción (ej. VOTE_CAST, ELECTION_START).
      * @param details Detalles adicionales del evento.
      */
+    private boolean enabled = true;
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    /**
+     * Registra una acción en el log de auditoría.
+     *
+     * @param action  Tipo de acción (ej. VOTE_CAST, ELECTION_START).
+     * @param details Detalles adicionales del evento.
+     */
     public void log(String action, String details) {
+        if (!enabled)
+            return;
         String timestamp = LocalDateTime.now().format(FORMATTER);
         String logEntry = String.format("[%s] [%s] %s", timestamp, action, details);
 

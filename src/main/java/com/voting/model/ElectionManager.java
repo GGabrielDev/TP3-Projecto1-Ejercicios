@@ -85,6 +85,10 @@ public class ElectionManager {
         }
     }
 
+    public void setAuditEnabled(boolean enabled) {
+        this.auditService.setEnabled(enabled);
+    }
+
     private void createDataDir() {
         File dir = new File(this.dataDir);
         if (!dir.exists()) {

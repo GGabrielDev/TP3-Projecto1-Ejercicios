@@ -173,17 +173,41 @@ public class AdminController {
         result.ifPresent(countStr -> {
             try {
                 int count = Integer.parseInt(countStr);
-                com.voting.service.SimulationService simService = new com.voting.service.SimulationService(
-                        electionManager);
-                simService.simulateVotes(count);
 
-                refreshTable();
-                showAlert(Alert.AlertType.INFORMATION, "Simulación Completada",
-                        "Se generaron " + count + " votos y la elección se ha cerrado.");
+                Alert progressAlert = new Alert(Alert.AlertType.INFORMATION);
+                progressAlert.setTitle("Simulando");
+                progressAlert.setHeaderText(null);
+                progressAlert.setContentText("Generando " + count + " votos. Por favor espere...");
+                progressAlert.getDialogPane().lookupButton(ButtonType.OK).setVisible(false);
+
+                javafx.concurrent.Task<Void> task = new javafx.concurrent.Task<>() {
+                    @Override
+                    protected Void call() throws Exception {
+                        com.voting.service.SimulationService simService = new com.voting.service.SimulationService(
+                                electionManager);
+                        simService.simulateVotes(count);
+                        return null;
+                    }
+                };
+
+                task.setOnSucceeded(e -> {
+                    progressAlert.close();
+                    refreshTable();
+                    showAlert(Alert.AlertType.INFORMATION, "Simulación Completada",
+                            "Se generaron " + count + " votos y la elección se ha cerrado.");
+                });
+
+                task.setOnFailed(e -> {
+                    progressAlert.close();
+                    showAlert(Alert.AlertType.ERROR, "Error",
+                            "Error en simulación: " + task.getException().getMessage());
+                });
+
+                new Thread(task).start();
+                progressAlert.showAndWait();
+
             } catch (NumberFormatException e) {
                 showAlert(Alert.AlertType.ERROR, "Error", "Por favor ingrese un número válido.");
-            } catch (Exception e) {
-                showAlert(Alert.AlertType.ERROR, "Error", "Error en simulación: " + e.getMessage());
             }
         });
     }
