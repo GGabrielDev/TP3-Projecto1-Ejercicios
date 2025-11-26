@@ -16,7 +16,7 @@ Este proyecto es un simulador de sistema de votación electrónica desarrollado 
 
 ## Requisitos
 - Java 17 o superior
-- Maven (opcional, para gestión de dependencias)
+- Maven
 
 ## Ejecución
 Para ejecutar la aplicación, utilice el siguiente comando de Maven:
@@ -39,5 +39,4 @@ Esto ejecutará los tests de JUnit para `ElectionManager`, `StatisticsService` y
 ## Configuración del Entorno
 El proyecto utiliza **Maven** para la gestión de dependencias y **JavaFX** para la interfaz gráfica.
 -   **JavaFX**: Configurado en el `pom.xml` mediante el plugin `javafx-maven-plugin`.
--   **JFoenix**: Librería añadida para componentes Material Design.
 
