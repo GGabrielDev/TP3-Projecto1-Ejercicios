@@ -53,7 +53,8 @@
     -fx-border-color: #e0e0e0;
 }
 
-.table-view .column-header, .table-view .filler {
+.table-view .column-header,
+.table-view .filler {
     -fx-background-color: transparent;
     -fx-size: 35;
     -fx-border-width: 0;
@@ -67,4 +68,24 @@
 .table-row-cell:filled:selected {
     -fx-background-color: #e3f2fd;
     -fx-text-background-color: black;
+}
+
+.header-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.sub-header-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.text-muted {
+    -fx-text-fill: #757575;
+}
+
+.panel-box {
+    -fx-background-color: #f5f5f5;
+    -fx-padding: 15;
+    -fx-background-radius: 4;
 }

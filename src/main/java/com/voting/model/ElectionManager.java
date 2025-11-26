@@ -19,10 +19,10 @@ public class ElectionManager {
     private List<Vote> votes;
     private String electionTitle;
 
-    private static final String DATA_DIR = "data";
-    private static final String CANDIDATES_FILE = DATA_DIR + "/candidates.json";
-    private static final String VOTERS_FILE = DATA_DIR + "/voters.json";
-    private static final String VOTES_FILE = DATA_DIR + "/votes.json";
+    private final String dataDir;
+    private final String candidatesFile;
+    private final String votersFile;
+    private final String votesFile;
 
     private final Gson gson;
     private final AuditService auditService;
@@ -31,12 +31,21 @@ public class ElectionManager {
 
     public static ElectionManager getInstance() {
         if (instance == null) {
-            instance = new ElectionManager();
+            instance = new ElectionManager("data");
         }
         return instance;
     }
 
     public ElectionManager() {
+        this("data");
+    }
+
+    public ElectionManager(String dataDir) {
+        this.dataDir = dataDir;
+        this.candidatesFile = dataDir + "/candidates.json";
+        this.votersFile = dataDir + "/voters.json";
+        this.votesFile = dataDir + "/votes.json";
+
         this.candidates = new ArrayList<>();
         this.voters = new ArrayList<>();
         this.votes = new ArrayList<>();
@@ -52,7 +61,7 @@ public class ElectionManager {
     }
 
     private void createDataDir() {
-        File dir = new File(DATA_DIR);
+        File dir = new File(this.dataDir);
         if (!dir.exists()) {
             dir.mkdirs();
         }
@@ -127,15 +136,15 @@ public class ElectionManager {
 
     // --- Persistence ---
     private void saveCandidates() {
-        saveToFile(candidates, CANDIDATES_FILE);
+        saveToFile(candidates, candidatesFile);
     }
 
     private void saveVoters() {
-        saveToFile(voters, VOTERS_FILE);
+        saveToFile(voters, votersFile);
     }
 
     private void saveVotes() {
-        saveToFile(votes, VOTES_FILE);
+        saveToFile(votes, votesFile);
     }
 
     private <T> void saveToFile(List<T> list, String filename) {
@@ -147,11 +156,11 @@ public class ElectionManager {
     }
 
     private void loadData() {
-        candidates = loadFromFile(CANDIDATES_FILE, new TypeToken<List<Candidate>>() {
+        candidates = loadFromFile(candidatesFile, new TypeToken<List<Candidate>>() {
         }.getType());
-        voters = loadFromFile(VOTERS_FILE, new TypeToken<List<Voter>>() {
+        voters = loadFromFile(votersFile, new TypeToken<List<Voter>>() {
         }.getType());
-        votes = loadFromFile(VOTES_FILE, new TypeToken<List<Vote>>() {
+        votes = loadFromFile(votesFile, new TypeToken<List<Vote>>() {
         }.getType());
 
         // Re-sync vote counts from loaded candidates if needed, or trust the file

@@ -1,5 +1,6 @@
 package com.voting.model;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.io.File;
@@ -8,14 +9,31 @@ import static org.junit.jupiter.api.Assertions.*;
 class ElectionManagerTest {
     private ElectionManager electionManager;
 
+    private static final String TEST_DATA_DIR = "test_data";
+
     @BeforeEach
     void setUp() {
         // Clean up data files before each test
-        new File("data/candidates.json").delete();
-        new File("data/voters.json").delete();
-        new File("data/votes.json").delete();
+        deleteDirectory(new File(TEST_DATA_DIR));
 
-        electionManager = new ElectionManager();
+        electionManager = new ElectionManager(TEST_DATA_DIR);
+    }
+
+    @AfterEach
+    void tearDown() {
+        deleteDirectory(new File(TEST_DATA_DIR));
+    }
+
+    private void deleteDirectory(File directory) {
+        if (directory.exists()) {
+            File[] files = directory.listFiles();
+            if (files != null) {
+                for (File file : files) {
+                    file.delete();
+                }
+            }
+            directory.delete();
+        }
     }
 
     @Test

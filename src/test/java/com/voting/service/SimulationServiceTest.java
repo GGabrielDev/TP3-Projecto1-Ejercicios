@@ -2,6 +2,7 @@ package com.voting.service;
 
 import com.voting.model.Candidate;
 import com.voting.model.ElectionManager;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.io.File;
@@ -11,14 +12,31 @@ class SimulationServiceTest {
     private ElectionManager electionManager;
     private SimulationService simulationService;
 
+    private static final String TEST_DATA_DIR = "test_data";
+
     @BeforeEach
     void setUp() {
-        new File("data/candidates.json").delete();
-        new File("data/voters.json").delete();
-        new File("data/votes.json").delete();
+        deleteDirectory(new File(TEST_DATA_DIR));
 
-        electionManager = new ElectionManager();
+        electionManager = new ElectionManager(TEST_DATA_DIR);
         simulationService = new SimulationService(electionManager);
+    }
+
+    @AfterEach
+    void tearDown() {
+        deleteDirectory(new File(TEST_DATA_DIR));
+    }
+
+    private void deleteDirectory(File directory) {
+        if (directory.exists()) {
+            File[] files = directory.listFiles();
+            if (files != null) {
+                for (File file : files) {
+                    file.delete();
+                }
+            }
+            directory.delete();
+        }
     }
 
     @Test
