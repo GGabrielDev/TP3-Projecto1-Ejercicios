@@ -1,7 +1,7 @@
 package com.voting.service;
 
 import com.voting.model.Candidate;
-import com.voting.model.ElectionManager;
+
 import com.voting.model.ElectionStatus;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

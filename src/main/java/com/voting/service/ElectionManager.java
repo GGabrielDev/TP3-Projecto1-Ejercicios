@@ -33,6 +33,7 @@ public class ElectionManager {
     private final String candidatesFile;
     private final String votersFile;
     private final String votesFile;
+    private final String metadataFile;
 
     private final Gson gson;
     private final AuditService auditService;
@@ -57,12 +58,23 @@ public class ElectionManager {
 
     private boolean autoSave = true;
 
+    private static class ElectionMetadata {
+        String electionTitle;
+        ElectionStatus status;
+
+        public ElectionMetadata(String electionTitle, ElectionStatus status) {
+            this.electionTitle = electionTitle;
+            this.status = status;
+        }
+    }
+
     public ElectionManager(String dataDir) {
         this.dataDir = dataDir;
         this.historyDir = dataDir + "/history";
         this.candidatesFile = dataDir + "/candidates.json";
         this.votersFile = dataDir + "/voters.json";
         this.votesFile = dataDir + "/votes.json";
+        this.metadataFile = dataDir + "/metadata.json";
 
         this.candidates = new ArrayList<>();
         this.voters = new ArrayList<>();
@@ -72,11 +84,17 @@ public class ElectionManager {
                 .setPrettyPrinting()
                 .create();
         this.auditService = new AuditService();
-        this.electionTitle = "Elección General";
-        this.status = ElectionStatus.NOT_STARTED; // Default
 
         createDataDir();
         loadData();
+        loadMetadata(); // Load metadata after data
+
+        if (this.electionTitle == null) {
+            this.electionTitle = "Elección General";
+        }
+        if (this.status == null) {
+            this.status = ElectionStatus.NOT_STARTED;
+        }
     }
 
     public void setAutoSave(boolean autoSave) {
@@ -85,6 +103,7 @@ public class ElectionManager {
             saveCandidates();
             saveVotes();
             saveVoters();
+            saveMetadata();
         }
     }
 
@@ -138,6 +157,7 @@ public class ElectionManager {
         saveCandidates();
         saveVotes();
         saveVoters();
+        saveMetadata();
 
         auditService.log("ELECTION_START", "Started new election: " + title);
     }
@@ -150,13 +170,15 @@ public class ElectionManager {
             return;
         }
         this.status = ElectionStatus.CLOSED;
+        saveMetadata();
         auditService.log("ELECTION_CLOSE", "Closed election: " + electionTitle);
     }
 
     private void archiveCurrentElection() {
         String timestamp = java.time.LocalDateTime.now()
                 .format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
-        String archivePath = historyDir + "/" + timestamp + "_" + electionTitle.replaceAll("\\s+", "_");
+        String safeTitle = (electionTitle != null ? electionTitle : "Unknown_Election").replaceAll("\\s+", "_");
+        String archivePath = historyDir + "/" + timestamp + "_" + safeTitle;
         File archiveFolder = new File(archivePath);
         if (!archiveFolder.mkdirs()) {
             System.err.println("Failed to create archive directory: " + archivePath);
@@ -166,6 +188,13 @@ public class ElectionManager {
         saveToFile(candidates, archivePath + "/candidates.json");
         saveToFile(votes, archivePath + "/votes.json");
         saveToFile(voters, archivePath + "/voters.json"); // Snapshot of voters at that time
+
+        // Also archive metadata for completeness
+        try (Writer writer = new FileWriter(archivePath + "/metadata.json")) {
+            gson.toJson(new ElectionMetadata(electionTitle, status), writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         auditService.log("ELECTION_ARCHIVE", "Archived election to: " + archivePath);
     }
@@ -261,6 +290,16 @@ public class ElectionManager {
             saveToFile(votes, votesFile);
     }
 
+    private void saveMetadata() {
+        if (autoSave) {
+            try (Writer writer = new FileWriter(metadataFile)) {
+                gson.toJson(new ElectionMetadata(electionTitle, status), writer);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
     private <T> void saveToFile(List<T> list, String filename) {
         try (Writer writer = new FileWriter(filename)) {
             gson.toJson(list, writer);
@@ -286,6 +325,21 @@ public class ElectionManager {
             votes = new ArrayList<>();
     }
 
+    private void loadMetadata() {
+        File file = new File(metadataFile);
+        if (file.exists()) {
+            try (Reader reader = new FileReader(file)) {
+                ElectionMetadata meta = gson.fromJson(reader, ElectionMetadata.class);
+                if (meta != null) {
+                    this.electionTitle = meta.electionTitle;
+                    this.status = meta.status;
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
     private <T> List<T> loadFromFile(String filename, Type type) {
         File file = new File(filename);
         if (!file.exists())
@@ -305,5 +359,6 @@ public class ElectionManager {
 
     public void setElectionTitle(String electionTitle) {
         this.electionTitle = electionTitle;
+        saveMetadata();
     }
 }
