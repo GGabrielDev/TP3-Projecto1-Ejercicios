@@ -191,10 +191,21 @@ public class AdminController {
                 };
 
                 task.setOnSucceeded(e -> {
-                    progressAlert.close();
-                    refreshTable();
-                    showAlert(Alert.AlertType.INFORMATION, "Simulación Completada",
-                            "Se generaron " + count + " votos y la elección se ha cerrado.");
+                    javafx.application.Platform.runLater(() -> {
+                        progressAlert.close();
+                        refreshTable();
+                        candidateTable.refresh(); // Force visual refresh
+
+                        ButtonType closeButton = new ButtonType("Cerrar",
+                                javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
+                        Alert successAlert = new Alert(Alert.AlertType.INFORMATION,
+                                "Se generaron " + count + " votos y la elección se ha cerrado.",
+                                closeButton);
+                        successAlert.setTitle("Simulación Completada");
+                        successAlert.setHeaderText(null);
+                        successAlert.initOwner(candidateTable.getScene().getWindow());
+                        successAlert.showAndWait();
+                    });
                 });
 
                 task.setOnFailed(e -> {
