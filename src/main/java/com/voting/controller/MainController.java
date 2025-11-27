@@ -1,8 +1,10 @@
 package com.voting.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import java.io.IOException;
 import com.voting.service.ElectionManager;
+import com.voting.model.ElectionStatus;
 import com.voting.Main;
 
 /**
@@ -14,9 +16,8 @@ public class MainController {
 
     @FXML
     private void handleVoterLogin() throws IOException {
-        if (ElectionManager.getInstance().getStatus() != com.voting.model.ElectionStatus.ACTIVE) {
-            javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
-                    javafx.scene.control.Alert.AlertType.WARNING);
+        if (ElectionManager.getInstance().getStatus() != ElectionStatus.ACTIVE) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Elección No Activa");
             alert.setHeaderText(null);
             alert.setContentText(
@@ -30,6 +31,6 @@ public class MainController {
     @FXML
     private void handleAdminLogin() throws IOException {
         // In a real app, ask for password here
-        com.voting.Main.setRoot("view/admin_view");
+        Main.setRoot("view/admin_view");
     }
 }
