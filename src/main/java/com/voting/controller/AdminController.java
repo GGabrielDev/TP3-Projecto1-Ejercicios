@@ -2,7 +2,8 @@ package com.voting.controller;
 
 import com.voting.Main;
 import com.voting.model.Candidate;
-import com.voting.model.ElectionManager;
+import com.voting.service.ElectionManager;
+import com.voting.service.SimulationService;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -183,7 +184,7 @@ public class AdminController {
                 javafx.concurrent.Task<Void> task = new javafx.concurrent.Task<>() {
                     @Override
                     protected Void call() throws Exception {
-                        com.voting.service.SimulationService simService = new com.voting.service.SimulationService(
+                        SimulationService simService = new SimulationService(
                                 electionManager);
                         simService.simulateVotes(count);
                         return null;

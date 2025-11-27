@@ -1,7 +1,6 @@
 package com.voting.service;
 
 import com.voting.model.Candidate;
-import com.voting.model.ElectionManager;
 
 import java.util.Comparator;
 import java.util.HashMap;

@@ -3,7 +3,7 @@ package com.voting.controller;
 import com.voting.Main;
 import com.voting.model.Candidate;
 import com.voting.model.CandidateResult;
-import com.voting.model.ElectionManager;
+import com.voting.service.ElectionManager;
 import com.voting.service.StatisticsService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;

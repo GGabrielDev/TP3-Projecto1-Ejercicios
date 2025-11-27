@@ -2,7 +2,7 @@ package com.voting.controller;
 
 import javafx.fxml.FXML;
 import java.io.IOException;
-import com.voting.model.ElectionManager;
+import com.voting.service.ElectionManager;
 import com.voting.Main;
 
 /**

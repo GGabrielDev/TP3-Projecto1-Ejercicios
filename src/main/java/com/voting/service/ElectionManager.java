@@ -1,10 +1,13 @@
-package com.voting.model;
+package com.voting.service;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import com.voting.service.AuditService;
+import com.voting.model.Candidate;
+import com.voting.model.ElectionStatus;
+import com.voting.model.Vote;
+import com.voting.model.Voter;
 import com.voting.util.LocalDateTimeAdapter;
 
 import java.io.*;
